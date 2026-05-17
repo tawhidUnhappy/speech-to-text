@@ -1,6 +1,42 @@
 # speech-to-text
 
-A fully self-contained OpenAI Whisper HTTP API service. Everything — the Python environment, model weights, caches, and temp files — lives inside this folder. Other projects call it over HTTP on localhost.
+A fully self-contained OpenAI Whisper HTTP API service with a browser-based web UI. Everything — the Python environment, model weights, caches, and temp files — lives inside this folder. Other projects can call it over HTTP on localhost, or you can use the web UI directly in your browser.
+
+---
+
+## Requirements
+
+Install these system-wide before anything else:
+
+| Tool | Install | Purpose |
+|------|---------|---------|
+| [`uv`](https://docs.astral.sh/uv/getting-started/installation/) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | Python environment & package manager |
+| [`ffmpeg`](https://ffmpeg.org/download.html) | `sudo apt install ffmpeg` / `brew install ffmpeg` | Audio decoding for all file formats |
+
+GPU (optional but recommended):
+- NVIDIA GPU with CUDA drivers installed → used automatically, no extra config
+- AMD / Apple Silicon / CPU → works, just slower
+
+Verify:
+```bash
+uv --version
+ffmpeg -version
+nvidia-smi    # optional — confirms GPU is visible
+```
+
+---
+
+## Installation
+
+```bash
+git clone <repo-url> speech-to-text
+cd speech-to-text
+uv sync
+```
+
+`uv sync` creates `.venv/` and installs all Python dependencies including the correct PyTorch build (CUDA-enabled on Linux, CPU on macOS/Windows) — no manual pip or conda commands needed.
+
+The Whisper model weights are **not** included in the repo. They download automatically on first run into `./models/`.
 
 ---
 
@@ -26,23 +62,6 @@ speech-to-text/
 ```
 
 No files go to `~/.cache` or anywhere outside this folder.
-
----
-
-## Requirements
-
-These must be installed system-wide before running:
-
-| Tool | Purpose |
-|------|---------|
-| `uv` | Python environment and package manager |
-| `ffmpeg` | Audio decoding (Whisper needs it for all formats) |
-
-Check:
-```bash
-uv --version
-ffmpeg -version
-```
 
 ---
 
@@ -652,3 +671,19 @@ uv run run.py
 # Terminal 2
 WHISPER_MODEL=turbo WHISPER_PORT=9000 WEBUI_PORT=9001 uv run run.py
 ```
+
+---
+
+## Credits
+
+| Project | Role |
+|---------|------|
+| [OpenAI Whisper](https://github.com/openai/whisper) | Speech recognition model — the core engine powering all transcription and translation |
+| [FastAPI](https://fastapi.tiangolo.com/) | HTTP API framework |
+| [Gradio](https://www.gradio.app/) | Browser-based web UI |
+| [PyTorch](https://pytorch.org/) | Deep learning runtime, GPU/CUDA support |
+| [uv](https://docs.astral.sh/uv/) | Fast Python package and environment manager |
+| [uvicorn](https://www.uvicorn.org/) | ASGI server for FastAPI |
+| [ffmpeg](https://ffmpeg.org/) | Audio and video decoding |
+
+Whisper models are released by OpenAI under the [MIT License](https://github.com/openai/whisper/blob/main/LICENSE).
