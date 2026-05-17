@@ -1,0 +1,15 @@
+[project]
+name = "speech-to-text"
+version = "0.1.0"
+description = "Isolated OpenAI Whisper HTTP API service"
+requires-python = ">=3.11"
+dependencies = [
+    "openai-whisper",
+    "fastapi",
+    "uvicorn[standard]",
+    "python-multipart",
+    "torch",
+    "torchaudio",
+    "gradio",
+    "requests",
+]

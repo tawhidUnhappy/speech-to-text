@@ -1,0 +1,108 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8765
+  },
+
+  "whisper": {
+    "model": "large-v3",
+    "device": "auto",
+    "fp16": "auto",
+    "download_root": "models"
+  },
+
+  "transcription_defaults": {
+
+    "_note": "These are the defaults used when the API caller does not supply a value. Change any key here and restart — every request will use the new default unless the caller overrides it explicitly.",
+
+    "language": null,
+    "task": "transcribe",
+
+    "temperature": 0,
+    "beam_size": 5,
+    "best_of": 5,
+    "patience": null,
+    "length_penalty": null,
+
+    "condition_on_previous_text": true,
+    "initial_prompt": null,
+    "prefix": null,
+
+    "word_timestamps": false,
+
+    "max_initial_timestamp": 1.0,
+    "without_timestamps": false,
+    "clip_timestamps": "0",
+
+    "no_speech_threshold": 0.6,
+    "hallucination_silence_threshold": null,
+    "logprob_threshold": -1.0,
+    "compression_ratio_threshold": 2.4,
+
+    "suppress_tokens": "-1",
+    "suppress_blank": true,
+
+    "sample_len": null
+  },
+
+  "logging": {
+    "level": "INFO"
+  },
+
+  "webui": {
+    "port": 8766,
+    "api_url": "http://127.0.0.1:8765"
+  },
+
+  "_recommended_presets": {
+
+    "_note": "These are not active — copy the values you want into transcription_defaults above.",
+
+    "fastest": {
+      "_description": "Turbo model + reduced beam search. Best for real-time or bulk workloads.",
+      "beam_size": 1,
+      "best_of": 1,
+      "temperature": 0,
+      "condition_on_previous_text": false,
+      "without_timestamps": true
+    },
+
+    "highest_accuracy": {
+      "_description": "Maximum quality. Slower. Use for final production transcripts.",
+      "beam_size": 10,
+      "best_of": 10,
+      "patience": 2.0,
+      "temperature": 0,
+      "condition_on_previous_text": true,
+      "compression_ratio_threshold": 1.8,
+      "logprob_threshold": -0.5,
+      "no_speech_threshold": 0.5
+    },
+
+    "word_level": {
+      "_description": "Word-by-word timestamps with hallucination filtering. Good for subtitling tools.",
+      "word_timestamps": true,
+      "hallucination_silence_threshold": 2.0,
+      "condition_on_previous_text": true,
+      "temperature": 0
+    },
+
+    "noisy_audio": {
+      "_description": "Looser thresholds for low-quality audio, phone recordings, background noise.",
+      "no_speech_threshold": 0.8,
+      "logprob_threshold": -2.0,
+      "compression_ratio_threshold": 3.0,
+      "condition_on_previous_text": false,
+      "temperature": 0.2
+    },
+
+    "long_form": {
+      "_description": "Stable transcription for podcasts, lectures, meetings (1h+). Prevents looping.",
+      "condition_on_previous_text": false,
+      "compression_ratio_threshold": 2.0,
+      "no_speech_threshold": 0.5,
+      "temperature": 0,
+      "beam_size": 5
+    }
+  }
+}
